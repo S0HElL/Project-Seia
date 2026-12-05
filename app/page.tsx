@@ -39,7 +39,7 @@ export default async function HomePage() {
             <img className="artwork-image" src={imageUrl} alt={`Seia artwork from Danbooru, post ${post.id}`} />
           </div>
           <div className="home-info">
-            <h1>Seia artwork, at random</h1>
+            <h1>RANDOM SEIA!</h1>
             <p className="intro">A random Seia illustration from Danbooru. Share its page in Discord to show the artwork preview beneath the link.</p>
             <div className="actions">
               <ShareButton url={shareUrl} />
