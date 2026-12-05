@@ -21,10 +21,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title,
-    description: "View this general-rated Seia artwork and its original Danbooru post.",
+    description: "View this Seia artwork and its original Danbooru post.",
     openGraph: {
       title,
-      description: "View this general-rated Seia artwork and its original Danbooru post.",
+      description: "View this Seia artwork and its original Danbooru post.",
       type: "website",
       images: image,
     },
@@ -50,7 +50,7 @@ export default async function ArtworkPage({ params }: PageProps) {
           <img className="artwork-image" src={imageUrl} alt={`Seia artwork from Danbooru, post ${post.id}`} />
         </div>
         <aside className="artwork-info">
-          <p className="eyebrow">BLUE ARCHIVE · GENERAL</p>
+
           <h1>Seia artwork</h1>
           <p className="muted">Danbooru post #{post.id}</p>
           <div className="actions">
@@ -59,7 +59,7 @@ export default async function ArtworkPage({ params }: PageProps) {
             </a>
             <ShareButton url={`${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/posts/${post.id}`} />
           </div>
-          <p className="fine-print">This page previews the artwork. The original post and its creator/source information are on Danbooru.</p>
+          <p className="fine-print">The original post and its creator/source information are on Danbooru.</p>
         </aside>
       </section>
     </main>

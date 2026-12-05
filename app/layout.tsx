@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     default: "Seia Art Share",
     template: "%s | Seia Art Share",
   },
-  description: "A random, general-rated Seia artwork from Danbooru.",
+  description: "A random Seia artwork from Danbooru.",
   applicationName: "Seia Art Share",
 };
 
