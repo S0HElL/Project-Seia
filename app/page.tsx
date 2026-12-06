@@ -11,10 +11,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     title: "Seia of the day",
-    description: "A general-rated Seia artwork, selected for today.",
+    description: "Today's Seia",
     openGraph: {
       title: "Seia of the day",
-      description: "A general-rated Seia artwork, selected for today.",
+      description: "Today's Seia",
       type: "website",
       images: image,
     },
