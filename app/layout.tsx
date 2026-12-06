@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     default: "Seia of the day",
     template: "%s | Seia of the day",
   },
-  description: "A general-rated Seia artwork, selected for today.",
+  description: "Today's Seia",
   applicationName: "Seia of the day",
 };
 
