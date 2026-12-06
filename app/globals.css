@@ -82,6 +82,7 @@ button { font: inherit; }
 .home-info { max-width: 680px; text-align: center; }
 .home-info .actions { justify-content: center; }
 .random-error { color: #ffaaa5; font-size: 13px; }
+.artwork-placeholder { margin: 24px; text-align: center; }
 
 h1 {
   margin: 0 0 16px;

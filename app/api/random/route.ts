@@ -3,8 +3,14 @@ import { getPostImageUrl, getRandomPost } from "../../../lib/danbooru";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
-  const post = await getRandomPost();
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const excludedIds = (searchParams.get("exclude") ?? "")
+    .split(",")
+    .slice(0, 100)
+    .map(Number)
+    .filter((id) => Number.isSafeInteger(id) && id > 0);
+  const post = await getRandomPost(excludedIds);
   const imageUrl = post ? getPostImageUrl(post) : null;
 
   if (!post || !imageUrl) {

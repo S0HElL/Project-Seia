@@ -5,7 +5,11 @@ const TAGS = "seia_(blue_archive) rating:general";
 
 export type DanbooruPost = {
   id: number;
+  rating?: string;
   tag_string: string;
+  is_deleted?: boolean;
+  is_banned?: boolean;
+  media_asset?: { status?: string } | null;
   file_url?: string | null;
   large_file_url?: string | null;
   source?: string | null;
@@ -41,11 +45,18 @@ async function requestPosts(path: string, revalidate = 60): Promise<DanbooruPost
 
 function isGeneralSeiaPost(post: DanbooruPost): boolean {
   const tags = new Set(post.tag_string.split(/\s+/));
-  return tags.has("rating:general") && tags.has("seia_(blue_archive)");
+  return post.rating === "g" && tags.has("seia_(blue_archive)");
 }
 
 function usablePosts(posts: DanbooruPost[]): DanbooruPost[] {
-  return posts.filter((post) => Number.isInteger(post.id) && isGeneralSeiaPost(post) && usableImageUrl(post));
+  return posts.filter((post) =>
+    Number.isInteger(post.id)
+    && !post.is_deleted
+    && !post.is_banned
+    && (!post.media_asset || post.media_asset.status === "active")
+    && isGeneralSeiaPost(post)
+    && usableImageUrl(post),
+  );
 }
 
 async function loadPosts(revalidate: number): Promise<DanbooruPost[]> {
@@ -53,9 +64,10 @@ async function loadPosts(revalidate: number): Promise<DanbooruPost[]> {
   return usablePosts(await requestPosts(`/posts.json?${params.toString()}`, revalidate));
 }
 
-async function loadRandomPost(): Promise<DanbooruPost | null> {
+export async function getRandomPost(excludedIds: readonly number[] = []): Promise<DanbooruPost | null> {
   try {
-    const posts = await loadPosts(60);
+    const excluded = new Set(excludedIds);
+    const posts = (await loadPosts(60)).filter((post) => !excluded.has(post.id));
     if (posts.length === 0) return null;
     return posts[Math.floor(Math.random() * posts.length)];
   } catch (error) {
@@ -63,8 +75,6 @@ async function loadRandomPost(): Promise<DanbooruPost | null> {
     return null;
   }
 }
-
-export const getRandomPost = cache(loadRandomPost);
 
 function utcDayNumber(date: Date): number {
   return Math.floor(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) / 86_400_000);
@@ -95,7 +105,7 @@ async function loadPost(id: number): Promise<DanbooruPost | null> {
 
     if (!response.ok) return null;
     const post = (await response.json()) as DanbooruPost;
-    return isGeneralSeiaPost(post) && usableImageUrl(post) ? post : null;
+    return usablePosts([post]).length > 0 ? post : null;
   } catch (error) {
     console.error(`Unable to fetch Danbooru post ${id}:`, error);
     return null;

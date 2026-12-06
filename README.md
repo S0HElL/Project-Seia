@@ -1,6 +1,6 @@
 # Seia of the day
 
-A small Next.js app that displays one general-rated Seia artwork each UTC day, with a button to browse another random general-rated Seia from Danbooru. The home page Open Graph metadata points to the daily artwork so sharing the main site link previews that day's image.
+A small Next.js app that displays one general-rated Seia artwork each UTC day, with a button to browse another random general-rated Seia from Danbooru. If an image fails to load, the page automatically tries another post. The home page Open Graph metadata points to the daily artwork so sharing the main site link previews that day's image.
 
 ## Local development
 
