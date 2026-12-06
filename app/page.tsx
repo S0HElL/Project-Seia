@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { ShareButton } from "./share-button";
-import { getOriginalPostUrl, getRandomPost, getPostImageUrl } from "../lib/danbooru";
+import { DailyArtwork } from "./daily-artwork";
+import { getDailyPost, getPostImageUrl } from "../lib/danbooru";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const post = await getRandomPost();
+  const post = await getDailyPost();
   const imageUrl = post ? getPostImageUrl(post) : null;
-  const image = imageUrl ? [{ url: imageUrl }] : [];
+  const image = imageUrl ? [{ url: imageUrl, alt: "Seia of the day" }] : [];
 
   return {
-    title: "Random Seia artwork",
-    description: "A random Seia artwork from Danbooru.",
+    title: "Seia of the day",
+    description: "A general-rated Seia artwork, selected for today.",
     openGraph: {
-      title: "Random Seia artwork",
-      description: "A random Seia artwork from Danbooru",
+      title: "Seia of the day",
+      description: "A general-rated Seia artwork, selected for today.",
       type: "website",
       images: image,
     },
@@ -23,31 +23,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const post = await getRandomPost();
+  const post = await getDailyPost();
   const imageUrl = post ? getPostImageUrl(post) : null;
-  const shareUrl = post ? `/posts/${post.id}` : "/";
 
   return (
     <main className="page-shell">
       <header className="topbar">
-        <a className="brand" href="/">Seia Art Share</a>
-
+        <a className="brand" href="/">Seia of the day</a>
       </header>
       {post && imageUrl ? (
-        <section className="home-layout">
-          <div className="artwork-card home-artwork">
-            <img className="artwork-image" src={imageUrl} alt={`Seia artwork from Danbooru, post ${post.id}`} />
-          </div>
-          <div className="home-info">
-            <h1>RANDOM SEIA!</h1>
-            <p className="intro">A random Seia illustration from Danbooru. Share its page in Discord to show the artwork preview beneath the link.</p>
-            <div className="actions">
-              <ShareButton url={shareUrl} />
-              <a className="text-link" href={getOriginalPostUrl(post)} target="_blank" rel="noreferrer">Original post ↗</a>
-            </div>
-            <p className="post-number">Post #{post.id}</p>
-          </div>
-        </section>
+        <DailyArtwork initialPost={post} initialImageUrl={imageUrl} />
       ) : (
         <section className="error-card">
 

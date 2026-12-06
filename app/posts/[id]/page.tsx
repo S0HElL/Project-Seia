@@ -42,8 +42,8 @@ export default async function ArtworkPage({ params }: PageProps) {
   return (
     <main className="page-shell">
       <header className="topbar">
-        <a className="brand" href="/">Seia Art Share</a>
-        <a className="text-link" href="/">Random artwork</a>
+        <a className="brand" href="/">Seia of the day</a>
+        <a className="text-link" href="/">Today’s artwork</a>
       </header>
       <section className="artwork-layout">
         <div className="artwork-card">

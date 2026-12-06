@@ -50,11 +50,11 @@ button { font: inherit; }
 }
 
 .home-layout {
-  display: grid;
+  display: flex;
   flex: 1;
-  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-  gap: 64px;
+  flex-direction: column;
   align-items: center;
+  gap: 24px;
 }
 
 .artwork-card {
@@ -66,7 +66,8 @@ button { font: inherit; }
 
 .home-artwork {
   display: grid;
-  height: min(68vh, 680px);
+  width: 100%;
+  height: min(78vh, 900px);
   min-height: 360px;
   place-items: center;
 }
@@ -78,7 +79,9 @@ button { font: inherit; }
   object-fit: contain;
 }
 
-.home-info { max-width: 440px; }
+.home-info { max-width: 680px; text-align: center; }
+.home-info .actions { justify-content: center; }
+.random-error { color: #ffaaa5; font-size: 13px; }
 
 h1 {
   margin: 0 0 16px;
@@ -201,8 +204,8 @@ h1 {
 @media (max-width: 760px) {
   .page-shell { padding: 20px 18px; }
   .topbar { margin-bottom: 24px; }
-  .home-layout, .artwork-layout { grid-template-columns: 1fr; gap: 28px; }
-  .home-artwork { height: 54vh; min-height: 240px; }
+  .home-layout, .artwork-layout { gap: 24px; }
+  .home-artwork { height: 68vh; min-height: 240px; }
   .home-info { max-width: none; }
   .home-info h1 { font-size: 38px; }
   .artwork-layout .artwork-card { height: 64vh; min-height: 240px; }
