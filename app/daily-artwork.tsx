@@ -80,7 +80,7 @@ export function DailyArtwork({
       </div>
       <div className="home-info">
         <h1>Seia of the day</h1>
-        <p className="intro">Today’s general-rated Seia artwork · Post #{post.id}</p>
+        <p className="intro">Today’s totally SFW Seia artwork · Post #{post.id}</p>
         <div className="actions">
           <button className="button button-primary" type="button" onClick={showRandomSeia} disabled={loading}>
             {loading ? "Finding Seia…" : "Show me a random Seia!"}

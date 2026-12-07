@@ -38,7 +38,7 @@ export default async function HomePage() {
 
           <h1>Artwork unavailable</h1>
           <p className="muted">Please try again shortly. Danbooru may be temporarily unavailable.</p>
-          <a className="button button-primary" href="https://danbooru.donmai.us/posts?tags=seia_%28blue_archive%29+rating%3Ageneral" target="_blank" rel="noreferrer">Browse Seia posts on Danbooru</a>
+          <a className="button button-primary" href="https://danbooru.donmai.us/posts?tags=seia_%28blue_archive%29+-rating%3Aquestionable++-rating%3Aexplicit+&z=5" target="_blank" rel="noreferrer">Browse Seia posts on Danbooru</a>
         </section>
       )}
       <footer className="footer">Artwork is served by Danbooru. All rights remain with the respective artists.</footer>
