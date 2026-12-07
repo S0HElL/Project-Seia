@@ -45,7 +45,9 @@ async function requestPosts(path: string, revalidate = 60): Promise<DanbooruPost
 
 function isGeneralSeiaPost(post: DanbooruPost): boolean {
   const tags = new Set(post.tag_string.split(/\s+/));
-  return post.rating === "g" && tags.has("seia_(blue_archive)","yuri");
+  return post.rating === "g"
+    && tags.has("seia_(blue_archive)")
+    && tags.has("yuri");
 }
 
 function usablePosts(posts: DanbooruPost[]): DanbooruPost[] {
