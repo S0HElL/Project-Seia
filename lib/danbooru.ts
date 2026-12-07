@@ -61,8 +61,8 @@ function usablePosts(posts: DanbooruPost[]): DanbooruPost[] {
   );
 }
 
-async function loadPosts(revalidate: number): Promise<DanbooruPost[]> {
-  const params = new URLSearchParams({ tags: TAGS, limit: "100", order: "id" });
+async function loadPosts(revalidate: number, page = 1): Promise<DanbooruPost[]> {
+  const params = new URLSearchParams({ tags: TAGS, limit: "100", order: "id", page: String(page) });
   return usablePosts(await requestPosts(`/posts.json?${params.toString()}`, revalidate));
 }
 
@@ -82,18 +82,44 @@ function utcDayNumber(date: Date): number {
   return Math.floor(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) / 86_400_000);
 }
 
-async function loadDailyPost(): Promise<DanbooruPost | null> {
+export type DailyArtworkEntry = { date: string; post: DanbooruPost };
+
+const DAILY_HISTORY_DAYS = 7;
+
+function formatUtcDay(dayNumber: number): string {
+  return new Intl.DateTimeFormat("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(dayNumber * 86_400_000));
+}
+
+async function loadDailyHistory(): Promise<DailyArtworkEntry[]> {
   try {
-    const posts = await loadPosts(86_400);
-    if (posts.length === 0) return null;
-    return posts[utcDayNumber(new Date()) % posts.length];
+    const postsById = new Map<number, DanbooruPost>();
+    for (let page = 1; page <= DAILY_HISTORY_DAYS && postsById.size < DAILY_HISTORY_DAYS; page += 1) {
+      const posts = await loadPosts(86_400, page);
+      for (const post of posts) postsById.set(post.id, post);
+    }
+
+    const posts = Array.from(postsById.values()).sort((a, b) => a.id - b.id);
+    if (posts.length === 0) return [];
+
+    const today = utcDayNumber(new Date());
+    const historyLength = Math.min(DAILY_HISTORY_DAYS, posts.length);
+    return Array.from({ length: historyLength }, (_, daysAgo) => {
+      const dayNumber = today - daysAgo;
+      const postIndex = ((dayNumber % posts.length) + posts.length) % posts.length;
+      return { date: formatUtcDay(dayNumber), post: posts[postIndex] };
+    });
   } catch (error) {
-    console.error("Unable to fetch the daily Danbooru post:", error);
-    return null;
+    console.error("Unable to fetch daily Danbooru history:", error);
+    return [];
   }
 }
 
-export const getDailyPost = cache(loadDailyPost);
+export const getDailyHistory = cache(loadDailyHistory);
 
 async function loadPost(id: number): Promise<DanbooruPost | null> {
   try {
