@@ -1,7 +1,7 @@
 import { cache } from "react";
 
 const API_ROOT = "https://danbooru.donmai.us";
-const TAGS = "seia_(blue_archive) rating:general";
+const TAGS = "seia_(blue_archive) -rating:explicit -rating:questionable";
 
 export type DanbooruPost = {
   id: number;
